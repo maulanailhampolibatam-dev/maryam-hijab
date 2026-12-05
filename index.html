@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- VERSI PALING RINGAN: TANPA VIDEO, pakai 36 frame WebP di folder frames/ total 136KB. JANGAN upload hero.mp4 lagi. -->
+<!-- PENTING: file video harus hero.mp4, BUKAN hero.mp3. mp3 itu audio, browser nggak bisa decode video jadi scrub macet. -->
+<title>Maryam Hijab — Jahit Syar'i Gaun Pengantin | Ummu Maryam Batam</title>
+<meta name="description" content="Maryam Hijab - Jahit custom syar'i gaun pengantin di Sekupang Batam. Konsultasi dengan Ummu Maryam +62 882-7700-8351">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- TANPA LENIS - native scroll, paling ringan -->
+<style>
+  :root{ --maroon:#6B1D2A; --ivory:#FDF8F2; --gold:#C9A86A; }
+  *{ -webkit-tap-highlight-color:transparent; }
+  section:not(:first-of-type){ content-visibility:auto; contain-intrinsic-size:auto 600px; }
+  body{ font-family:'Inter',sans-serif; background:var(--ivory); color:#1c1917; overflow-x:hidden; }
+  .serif{ font-family:'Playfair Display',serif; }
+  .hero-pin{ position:relative; height:220vh; }
+  .hero-sticky{ position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:#111; }
+  #heroVideo{ width:100%; height:100%; object-fit:cover; will-change:transform; }
+  .hero-overlay{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.15) 40%, rgba(0,0,0,.55)); }
+  .phase{ position:absolute; left:0; right:0; bottom:0; top:0; display:flex; flex-direction:column; justify-content:flex-end; padding:22px 22px 88px; opacity:0; transform:translateY(18px); transition:opacity .45s ease, transform .45s ease; pointer-events:none; }
+  .phase.active{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .gold-line{ height:2px; width:56px; background:var(--gold); }
+  .btn-gold{ background:var(--gold); color:#1c1917; }
+  .btn-maroon{ background:var(--maroon); color:white; }
+  .card{ background:white; border:1px solid #efe6da; }
+  .progress-wrap{ position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.25); }
+  #scrubBar{ height:100%; width:0%; background:var(--gold); }
+  .step-line{ position:absolute; left:19px; top:0; bottom:0; width:2px; background:#e7ddd0; }
+  #stepFill{ position:absolute; left:19px; top:0; width:2px; background:var(--maroon); height:0%; }
+  input,select,textarea{ outline:none; }
+  input:focus,select:focus,textarea:focus{ border-color:var(--maroon)!important; box-shadow:0 0 0 3px rgba(107,29,42,.12); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="fixed top-0 left-0 right-0 z-50 transition-all" id="nav">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span class="w-9 h-9 rounded-full bg-[#6B1D2A] text-white flex items-center justify-center serif font-bold text-lg">M</span>
+      <span class="leading-none"><span class="serif font-bold text-[19px] block text-white nav-title">Maryam Hijab</span><span class="text-[11px] tracking-[0.18em] uppercase text-white/80 nav-sub">Jahit Syar'i • Batam</span></span>
+    </a>
+    <div class="flex items-center gap-2">
+      <a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20konsultasi%20gaun%20pengantin%20syar%27i" target="_blank" class="hidden sm:inline-flex bg-white text-[#6B1D2A] text-[13px] font-semibold px-4 py-2 rounded-full">Hubungi Ummu Maryam</a>
+      <a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20konsultasi%20gaun%20pengantin%20syar%27i" target="_blank" class="sm:hidden bg-[#C9A86A] text-[12px] font-bold px-3 py-2 rounded-full">Chat WA</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO VIDEO SCRUB - SmartDuke style -->
+<section class="hero-pin" id="heroPin">
+  <div class="hero-sticky">
+    <video id="heroVideo" src="hero.mp4" autoplay muted loop playsinline preload="auto" poster="sprite.webp"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#111"></video>
+    <div class="hero-overlay"></div>
+
+    <!-- FASE 1 -->
+    <div class="phase active" id="phase1">
+      <div class="max-w-6xl mx-auto w-full text-white">
+        <p class="text-[11px] tracking-[0.25em] uppercase text-[#C9A86A] font-semibold">Maryam Hijab • Sekupang, Batam</p>
+        <h1 class="serif font-black leading-[0.95] text-[44px] sm:text-[72px] mt-2">Jahit Syar'i<br>Gaun Pengantin</h1>
+        <p class="mt-3 text-white/85 text-[15px] sm:text-lg max-w-[520px]">Menutup aurat, tetap anggun dan mewah. Dijahit custom sesuai badan dan momenmu.</p>
+        <p class="mt-4 text-[13px] text-white/70">Vide-nya muter otomatis. Scroll ke bawah untuk lihat koleksinya ↓</p>
+      </div>
+    </div>
+    <!-- FASE 2 -->
+    <div class="phase" id="phase2">
+      <div class="max-w-6xl mx-auto w-full text-white">
+        <p class="text-[11px] tracking-[0.25em] uppercase text-[#C9A86A] font-semibold">Dari Maroon ke Putih</p>
+        <h2 class="serif font-black leading-[0.95] text-[44px] sm:text-[72px] mt-2">Satu Gaun,<br>Seribu Cerita.</h2>
+        <p class="mt-3 text-white/85 text-[15px] sm:text-lg max-w-[520px]">Brokat maroon untuk resepsi malam, lace putih untuk akad yang lembut.</p>
+      </div>
+    </div>
+    <!-- FASE 3 -->
+    <div class="phase" id="phase3">
+      <div class="max-w-6xl mx-auto w-full text-white">
+        <p class="text-[11px] tracking-[0.25em] uppercase text-[#C9A86A] font-semibold">Untuk Momen Sekali Seumur Hidup</p>
+        <h2 class="serif font-black leading-[0.95] text-[44px] sm:text-[72px] mt-2">Siap Jadi<br>Pengantin?</h2>
+        <p class="mt-3 text-white/85">Ummu Maryam • +62 882-7700-8351</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="#order" class="bg-[#C9A86A] text-stone-900 font-bold px-6 py-3 rounded-full text-[14px]">Mulai Konsultasi →</a>
+          <a href="#koleksi" class="bg-white/15 border border-white/40 backdrop-blur px-6 py-3 rounded-full text-[14px] font-semibold">Lihat Koleksi</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div id="scrubBar"></div></div>
+    <div class="absolute top-[70px] right-4 bg-black/40 text-white text-[11px] px-3 py-1.5 rounded-full backdrop-blur">Scroll untuk memutar video</div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section class="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+  <div class="grid md:grid-cols-2 gap-8 items-start">
+    <div class="reveal">
+      <div class="gold-line"></div>
+      <h2 class="serif font-black text-[36px] sm:text-[52px] leading-[1.02] mt-4">Cantik Tanpa<br>Membuka Aurat.</h2>
+      <p class="mt-4 text-stone-600 leading-relaxed">Maryam Hijab adalah penjahit khusus gaun pengantin syar'i di Sekupang, Batam. Potongan longgar, lengan panjang, dada tertutup, hijab menyatu dengan gaun — jadi kamu nggak perlu khawatir lagi soal aurat di hari bahagia.</p>
+      <div class="grid grid-cols-3 gap-3 mt-6">
+        <div class="card rounded-2xl p-4 text-center"><p class="serif font-black text-2xl text-[#6B1D2A]">100+</p><p class="text-[12px] text-stone-500 mt-1">Gaun Dijahit</p></div>
+        <div class="card rounded-2xl p-4 text-center"><p class="serif font-black text-2xl text-[#6B1D2A]">100%</p><p class="text-[12px] text-stone-500 mt-1">Syar'i & Custom</p></div>
+        <div class="card rounded-2xl p-4 text-center"><p class="serif font-black text-2xl text-[#6B1D2A]">Sampai Pas</p><p class="text-[12px] text-stone-500 mt-1">Fitting Berulang</p></div>
+      </div>
+    </div>
+    <div class="reveal card rounded-[24px] p-6 sm:p-7">
+      <h3 class="serif font-bold text-xl">Kenapa Harus Jahit, Bukan Beli Jadi?</h3>
+      <ul class="mt-4 space-y-3 text-[14px] leading-relaxed text-stone-700">
+        <li>✓ <b>Ukuran pas badanmu</b> — nggak kebesaran, nggak kekecilan, nggak perlu permak lagi.</li>
+        <li>✓ <b>Syar'i terjaga</b> — dari kerah sampai ujung gaun udah dipikirin auratnya.</li>
+        <li>✓ <b>Bahan bisa pilih</b> — brokat, lace, tulle, satin, sesuai budget.</li>
+        <li>✓ <b>Desain satu-satunya</b> — nggak akan kembar sama pengantin lain.</li>
+      </ul>
+      <a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20tanya%20jahit%20gaun%20pengantin" target="_blank" class="mt-5 block text-center bg-[#6B1D2A] text-white font-bold py-3 rounded-full text-[14px]">Tanya Ummu Maryam di WhatsApp</a>
+      <p class="text-center text-[12px] text-stone-500 mt-2">Balas cepat • Setiap Hari 09.00 - 20.00 WIB</p>
+    </div>
+  </div>
+</section>
+
+<!-- KOLEKSI -->
+<section id="koleksi" class="bg-[#6B1D2A] text-white py-14 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="reveal flex flex-wrap items-end justify-between gap-4">
+      <div><p class="text-[11px] tracking-[0.25em] uppercase text-[#C9A86A] font-semibold">Koleksi Unggulan</p><h2 class="serif font-black text-[36px] sm:text-[52px] leading-none mt-2">Pilih Gayamu.</h2></div>
+      <p class="text-white/70 text-[14px] max-w-[320px]">Dua model di video tadi. Keduanya bisa custom warna & detail.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4 mt-8">
+      <div class="reveal bg-white text-stone-900 rounded-[24px] overflow-hidden">
+        <div class="bg-[#FDF8F2] p-6"><span class="text-[12px] font-bold tracking-widest text-[#6B1D2A]">01 — BEST SELLER</span><h3 class="serif font-black text-[28px] leading-tight mt-1">Gaun Maroon</h3><p class="text-stone-600 text-[14px] mt-2">Brokat maroon + tulle mengembang. Mewah untuk akad & resepsi malam. Lengan balon, dada tertutup rapat.</p><ul class="mt-4 text-[13px] space-y-1.5"><li>• Bisa ganti warna: dusty pink, navy, sage</li><li>• Bisa tambah payet / bordir nama</li><li>• Cocok untuk resepsi malam</li></ul><a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20jahit%20model%20Gaun%20Maroon" target="_blank" class="mt-5 inline-block bg-[#6B1D2A] text-white font-bold px-5 py-2.5 rounded-full text-[13px]">Jahit Model Ini →</a></div>
+      </div>
+      <div class="reveal bg-white text-stone-900 rounded-[24px] overflow-hidden">
+        <div class="bg-[#FDF8F2] p-6"><span class="text-[12px] font-bold tracking-widest text-[#6B1D2A]">02 — UNTUK AKAD</span><h3 class="serif font-black text-[28px] leading-tight mt-1">Gaun Pengantin Putih</h3><p class="text-stone-600 text-[14px] mt-2">Lace putih + veil syar'i yang lembut. Bersih, anggun, dan fotogenik untuk akad siang.</p><ul class="mt-4 text-[13px] space-y-1.5"><li>• Veil menyatu, nggak gampang lepas</li><li>• Lace premium, nggak nerawang</li><li>• Bisa request ekor / tanpa ekor</li></ul><a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20jahit%20model%20Gaun%20Putih" target="_blank" class="mt-5 inline-block bg-[#6B1D2A] text-white font-bold px-5 py-2.5 rounded-full text-[13px]">Jahit Model Ini →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSES -->
+<section class="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+  <div class="reveal"><div class="gold-line"></div><h2 class="serif font-black text-[36px] sm:text-[48px] leading-none mt-4">Proses Jahitnya<br>Gampang Banget.</h2><p class="text-stone-600 mt-3 max-w-[560px]">Kamu nggak perlu bisa desain. Ceritain aja maunya kayak gimana, sisanya Ummu Maryam yang urus.</p></div>
+  <div class="relative mt-10 pl-12" id="steps">
+    <div class="step-line"></div><div id="stepFill"></div>
+    <div class="space-y-8">
+      <div class="relative reveal"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-[#6B1D2A] text-white flex items-center justify-center font-bold">1</span><h3 class="font-bold text-lg">Konsultasi & Pilih Model</h3><p class="text-stone-600 text-[14px] mt-1">Chat WhatsApp, kirim contoh foto yang kamu suka, diskusi budget. Gratis, nggak harus langsung jahit.</p><p class="text-[12px] text-[#6B1D2A] font-semibold mt-1">Estimasi: 1 hari • Via WhatsApp</p></div>
+      <div class="relative reveal"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-[#6B1D2A] text-white flex items-center justify-center font-bold">2</span><h3 class="font-bold text-lg">Ukur Badan & Pilih Bahan</h3><p class="text-stone-600 text-[14px] mt-1">Datang ke Taman Sari Hijau Blok D3 No 17 Sekupang, atau ukur mandiri dipandu via video call. Pilih bahan langsung.</p><p class="text-[12px] text-[#6B1D2A] font-semibold mt-1">Estimasi: 1x pertemuan</p></div>
+      <div class="relative reveal"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-[#6B1D2A] text-white flex items-center justify-center font-bold">3</span><h3 class="font-bold text-lg">Fitting 1 & 2</h3><p class="text-stone-600 text-[14px] mt-1">Coba gaun setengah jadi, kita sesuaikan sampai pas di badan dan nyaman dipakai seharian.</p><p class="text-[12px] text-[#6B1D2A] font-semibold mt-1">Estimasi: 2x fitting</p></div>
+      <div class="relative reveal"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-[#C9A86A] text-stone-900 flex items-center justify-center font-bold">4</span><h3 class="font-bold text-lg">Finishing & Serah Terima</h3><p class="text-stone-600 text-[14px] mt-1">Payet, bordir, setrika uap, dan cek akhir. Gaun siap dipakai di hari H.</p><p class="text-[12px] text-[#6B1D2A] font-semibold mt-1">H-3 sudah bisa diambil</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAKET -->
+<section class="bg-[#F7EFE6] py-14">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="reveal text-center"><h2 class="serif font-black text-[34px] sm:text-[46px]">Paket & Harga</h2><p class="text-stone-600 text-[14px] mt-2">Harga akhir tergantung bahan & detail. Bisa request sesuai budget.</p></div>
+    <div class="grid md:grid-cols-3 gap-4 mt-8">
+      <div class="reveal card rounded-[24px] p-6"><h3 class="font-bold">Sewa Gaun</h3><p class="serif font-black text-[28px] mt-1">Mulai Rp 750rb</p><ul class="text-[13px] mt-4 space-y-2 text-stone-700"><li>• Pinjam 3 hari</li><li>• Sudah termasuk veil</li><li>• Gratis fitting 1x</li></ul><a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20tanya%20paket%20Sewa%20Gaun" target="_blank" class="mt-5 block text-center border-2 border-[#6B1D2A] text-[#6B1D2A] font-bold py-2.5 rounded-full text-[13px]">Tanya Paket Ini</a></div>
+      <div class="reveal card rounded-[24px] p-6 ring-2 ring-[#C9A86A] relative"><span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#C9A86A] text-[11px] font-bold px-3 py-1 rounded-full">PALING DIPILIH</span><h3 class="font-bold">Jahit Baru</h3><p class="serif font-black text-[28px] mt-1">Mulai Rp 1,5jt</p><ul class="text-[13px] mt-4 space-y-2 text-stone-700"><li>• Gaun jadi milik kamu</li><li>• Custom warna & model</li><li>• Fitting sampai pas</li><li>• Termasuk veil syar'i</li></ul><a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20tanya%20paket%20Jahit%20Baru" target="_blank" class="mt-5 block text-center bg-[#6B1D2A] text-white font-bold py-2.5 rounded-full text-[13px]">Tanya Paket Ini</a></div>
+      <div class="reveal card rounded-[24px] p-6"><h3 class="font-bold">Premium Custom</h3><p class="serif font-black text-[28px] mt-1">Mulai Rp 2,5jt</p><ul class="text-[13px] mt-4 space-y-2 text-stone-700"><li>• Bahan premium + payet tangan</li><li>• Desain eksklusif 1-1nya</li><li>• Bordir nama / tanggal</li></ul><a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20tanya%20paket%20Premium%20Custom" target="_blank" class="mt-5 block text-center border-2 border-[#6B1D2A] text-[#6B1D2A] font-bold py-2.5 rounded-full text-[13px]">Tanya Paket Ini</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI ASLI - BUKAN BUATAN -->
+<section class="max-w-6xl mx-auto px-4 py-14">
+  <h2 class="reveal serif font-black text-[30px] sm:text-[42px] text-center">Testimoni Asli Pengantin Kami.</h2>
+  <p class="text-center text-stone-600 text-[14px] mt-2 max-w-xl mx-auto">Kami tidak pakai testimoni buatan. Yang tampil di sini nanti hanya dari pengantin yang benar-benar sudah jahit di Maryam Hijab, lengkap dengan nama dan fotonya.</p>
+  <div class="grid md:grid-cols-3 gap-4 mt-8">
+    <figure class="reveal rounded-[20px] p-5 border-2 border-dashed border-stone-300 bg-stone-50 text-center"><p class="text-[28px]">💌</p><p class="text-[14px] font-bold mt-2">Slot Testimoni 1</p><p class="text-[13px] text-stone-500 mt-1">Menunggu testimoni asli pertama.<br>Nanti diisi foto + chat asli pengantin.</p></figure>
+    <figure class="reveal rounded-[20px] p-5 border-2 border-dashed border-stone-300 bg-stone-50 text-center"><p class="text-[28px]">💌</p><p class="text-[14px] font-bold mt-2">Slot Testimoni 2</p><p class="text-[13px] text-stone-500 mt-1">Menunggu testimoni asli kedua.<br>Nanti diisi foto + chat asli pengantin.</p></figure>
+    <figure class="reveal rounded-[20px] p-5 border-2 border-dashed border-stone-300 bg-stone-50 text-center"><p class="text-[28px]">💌</p><p class="text-[14px] font-bold mt-2">Slot Testimoni 3</p><p class="text-[13px] text-stone-500 mt-1">Menunggu testimoni asli ketiga.<br>Nanti diisi foto + chat asli pengantin.</p></figure>
+  </div>
+  <div class="text-center mt-6">
+    <p class="text-[13px] text-stone-600">Sudah jahit di Maryam Hijab? Ceritain pengalamanmu, kami tampilkan di sini.</p>
+    <a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20kirim%20testimoni%20jahit%20di%20Maryam%20Hijab" target="_blank" class="inline-block mt-3 bg-[#25D366] text-white font-bold px-6 py-3 rounded-full text-[14px]">Kirim Testimoni Asli via WhatsApp →</a>
+    <p class="text-[12px] text-stone-500 mt-2">Kirim foto gaun + 1-2 kalimat pengalamanmu. Kalau kamu izinkan, kami tampilkan dengan namamu.</p>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="max-w-6xl mx-auto px-4 pb-14">
+  <div class="grid md:grid-cols-5 gap-4">
+    <div class="md:col-span-3 card rounded-[24px] p-6">
+      <h2 class="serif font-black text-[28px]">Mau Jahit Model Yang Mana?</h2>
+      <p class="text-stone-600 text-[14px] mt-1">Isi ini, terus klik WhatsApp. Pesanmu udah keisi otomatis ke Ummu Maryam.</p>
+      <div class="grid sm:grid-cols-2 gap-3 mt-5">
+        <div><label class="text-[12px] font-semibold">Nama Kamu</label><input id="fNama" class="w-full mt-1 border border-stone-200 rounded-xl px-3 py-2.5 text-[14px]" placeholder="Contoh: Aisyah"></div>
+        <div><label class="text-[12px] font-semibold">Tanggal Acara</label><input id="fTanggal" type="date" class="w-full mt-1 border border-stone-200 rounded-xl px-3 py-2.5 text-[14px]"></div>
+        <div class="sm:col-span-2"><label class="text-[12px] font-semibold">Model Yang Diinginkan</label><select id="fModel" class="w-full mt-1 border border-stone-200 rounded-xl px-3 py-2.5 text-[14px]"><option>Gaun Maroon</option><option>Gaun Pengantin Putih</option><option>Custom Lainnya (kirim foto via WA)</option></select></div>
+        <div class="sm:col-span-2"><label class="text-[12px] font-semibold">Cerita Singkat (opsional)</label><textarea id="fCerita" rows="2" class="w-full mt-1 border border-stone-200 rounded-xl px-3 py-2.5 text-[14px]" placeholder="Contoh: Akad siang di Sekupang, mau warna sage..."></textarea></div>
+      </div>
+      <button onclick="kirimWA()" class="w-full mt-4 bg-[#25D366] text-white font-bold py-3.5 rounded-full text-[15px]">Chat WhatsApp & Konsultasi →</button>
+      <p class="text-center text-[12px] text-stone-500 mt-2">Gratis konsultasi, nggak harus langsung jahit.</p>
+    </div>
+    <div class="md:col-span-2 bg-[#6B1D2A] text-white rounded-[24px] p-6">
+      <p class="text-[11px] tracking-[0.25em] uppercase text-[#C9A86A] font-semibold">Kontak Langsung</p>
+      <h3 class="serif font-black text-[26px] leading-tight mt-2">Konsultasi Dengan<br>Ummu Maryam</h3>
+      <div class="mt-5 space-y-4 text-[14px]">
+        <a href="tel:+6288277008351" class="block bg-white/10 rounded-2xl p-4"><span class="text-white/70 text-[12px]">WhatsApp / Telepon</span><span class="block font-bold text-[17px] mt-0.5">+62 882-7700-8351</span></a>
+        <div class="bg-white/10 rounded-2xl p-4"><span class="text-white/70 text-[12px]">Alamat Workshop</span><span class="block font-semibold mt-0.5 leading-relaxed">Taman Sari Hijau Blok D3 Nomor 17<br>Sekupang, Batam</span><a href="https://www.google.com/maps/search/?api=1&query=Taman+Sari+Hijau+Blok+D3+Sekupang+Batam" target="_blank" class="inline-block mt-2 bg-white text-[#6B1D2A] text-[12px] font-bold px-3 py-1.5 rounded-full">Buka Google Maps →</a></div>
+        <div class="bg-white/10 rounded-2xl p-4"><span class="text-white/70 text-[12px]">Jam Layanan</span><span class="block font-semibold mt-0.5">Setiap Hari 09.00 - 20.00 WIB</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-stone-200 py-8">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between gap-4 text-[13px] text-stone-600">
+    <div><p class="serif font-bold text-[16px] text-stone-900">Maryam Hijab</p><p>Jahit Syar'i Gaun Pengantin — Sekupang, Batam</p></div>
+    <div><p class="font-semibold text-stone-900">Ummu Maryam</p><p>+62 882-7700-8351 • Taman Sari Hijau Blok D3 No 17 Sekupang, Batam</p></div>
+  </div>
+  <p class="text-center text-[12px] text-stone-400 mt-4">© 2026 Maryam Hijab. Dibuat dengan penuh cinta untuk pengantin syar'i.</p>
+</footer>
+
+<a href="https://wa.me/6288277008351?text=Halo%20Ummu%20Maryam%2C%20saya%20mau%20konsultasi%20gaun%20pengantin" target="_blank" class="fixed bottom-4 right-4 z-50 bg-[#25D366] text-white font-bold px-5 py-3 rounded-full shadow-xl text-[14px]">💬 Chat Ummu Maryam</a>
+
+<script>
+function kirimWA(){
+  const nama = document.getElementById('fNama').value || 'Halo';
+  const tgl = document.getElementById('fTanggal').value || '-';
+  const model = document.getElementById('fModel').value;
+  const cerita = document.getElementById('fCerita').value || '-';
+  const pesan = `Halo Ummu Maryam, saya ${nama}. Saya mau konsultasi gaun pengantin syar'i.\n\nModel: ${model}\nTanggal acara: ${tgl}\nCerita: ${cerita}\n\nBoleh tanya harga & jadwal fitting?`;
+  window.open('https://wa.me/6288277008351?text=' + encodeURIComponent(pesan), '_blank');
+}
+
+// Reveal on scroll
+const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }); }, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Nav color
+const nav = document.getElementById('nav');
+function navState(){ const y = window.scrollY; if(y>40){ nav.classList.add('bg-[#FDF8F2]/95','shadow-sm','backdrop-blur'); nav.querySelectorAll('.nav-title').forEach(e=>e.classList.replace('text-white','text-stone-900')); nav.querySelectorAll('.nav-sub').forEach(e=>e.classList.replace('text-white/80','text-stone-500')); } else { nav.classList.remove('bg-[#FDF8F2]/95','shadow-sm','backdrop-blur'); nav.querySelectorAll('.nav-title').forEach(e=>e.classList.replace('text-stone-900','text-white')); nav.querySelectorAll('.nav-sub').forEach(e=>e.classList.replace('text-stone-500','text-white/80')); } }
+window.addEventListener('scroll', navState, {passive:true}); navState();
+
+// VIDEO BIASA - tanpa canvas, tanpa sprite, tanpa scrub yang bikin ketarik
+const heroPin = document.getElementById('heroPin');
+const video = document.getElementById('heroVideo');
+const scrubBar = document.getElementById('scrubBar');
+const phases = [document.getElementById('phase1'), document.getElementById('phase2'), document.getElementById('phase3')];
+function setPhase(p){ phases.forEach((el,i)=> el.classList.toggle('active', i===p)); }
+// Teks hero ganti ngikutin scroll, tapi video-nya tetap muter normal, nggak di-scrub
+function onScroll(){
+  const rect = heroPin.getBoundingClientRect();
+  const total = heroPin.offsetHeight - window.innerHeight;
+  const scrolled = Math.min(Math.max(-rect.top, 0), total);
+  const p = total>0 ? scrolled/total : 0;
+  scrubBar.style.width = (p*100)+'%';
+  if(p < 0.33) setPhase(0);
+  else if(p < 0.66) setPhase(1);
+  else setPhase(2);
+  const steps = document.getElementById('steps');
+  if(steps){
+    const r = steps.getBoundingClientRect();
+    const prog = Math.min(Math.max((window.innerHeight - r.top) / (window.innerHeight*0.7), 0), 1);
+    const f = document.getElementById('stepFill');
+    if(f) f.style.height = (prog*100)+'%';
+  }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+// Tombol Putar - buat video yang ke-pause
+function putarOtomatis(){
+  if(video){
+    video.muted = true;
+    video.play().catch(()=>{});
+    // Scroll dikit biar hero kelihatan full
+    window.scrollTo({top: 10, behavior:'smooth'});
+  }
+  const btn = document.getElementById('btnPutar');
+  if(btn) btn.textContent = '▶ Sedang Memutar...';
+  setTimeout(()=>{ if(btn) btn.textContent='▶ Putar Video'; }, 2000);
+}
+</script>
+</body>
+</html>
