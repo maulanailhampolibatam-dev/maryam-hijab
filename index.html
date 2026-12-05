@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- PENTING: file video harus hero.mp4, BUKAN hero.mp3. mp3 itu audio, browser nggak bisa decode video jadi scrub macet. -->
 <title>Maryam Hijab — Jahit Syar'i Gaun Pengantin | Ummu Maryam Batam</title>
 <meta name="description" content="Maryam Hijab - Jahit custom syar'i gaun pengantin di Sekupang Batam. Konsultasi dengan Ummu Maryam +62 882-7700-8351">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -11,9 +12,10 @@
 <style>
   :root{ --maroon:#6B1D2A; --ivory:#FDF8F2; --gold:#C9A86A; }
   *{ -webkit-tap-highlight-color:transparent; }
+  section:not(:first-of-type){ content-visibility:auto; contain-intrinsic-size:auto 600px; }
   body{ font-family:'Inter',sans-serif; background:var(--ivory); color:#1c1917; overflow-x:hidden; }
   .serif{ font-family:'Playfair Display',serif; }
-  .hero-pin{ position:relative; height:320vh; }
+  .hero-pin{ position:relative; height:220vh; }
   .hero-sticky{ position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:#111; }
   #heroVideo{ width:100%; height:100%; object-fit:cover; will-change:transform; }
   .hero-overlay{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.15) 40%, rgba(0,0,0,.55)); }
@@ -227,16 +229,18 @@ const nav = document.getElementById('nav');
 function navState(){ const y = window.scrollY; if(y>40){ nav.classList.add('bg-[#FDF8F2]/95','shadow-sm','backdrop-blur'); nav.querySelectorAll('.nav-title').forEach(e=>e.classList.replace('text-white','text-stone-900')); nav.querySelectorAll('.nav-sub').forEach(e=>e.classList.replace('text-white/80','text-stone-500')); } else { nav.classList.remove('bg-[#FDF8F2]/95','shadow-sm','backdrop-blur'); nav.querySelectorAll('.nav-title').forEach(e=>e.classList.replace('text-stone-900','text-white')); nav.querySelectorAll('.nav-sub').forEach(e=>e.classList.replace('text-stone-500','text-white/80')); } }
 window.addEventListener('scroll', navState, {passive:true}); navState();
 
-// Video scrub - SmartDuke style with lerp
+// Video scrub RINGAN - fix nyendat walau file kecil
 const video = document.getElementById('heroVideo');
 const heroPin = document.getElementById('heroPin');
 const scrubBar = document.getElementById('scrubBar');
 const phases = [document.getElementById('phase1'), document.getElementById('phase2'), document.getElementById('phase3')];
 let targetProgress = 0, currentProgress = 0, duration = 0;
+let isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || /Android|iPhone/i.test(navigator.userAgent);
 let lenis = null;
-if (window.Lenis && window.innerWidth > 768){
-  lenis = new Lenis({ lerp: 0.08, smoothWheel:true });
-  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); } requestAnimationFrame(raf);
+// Lenis HANYA di laptop, di HP dimatikan - ini yang paling bikin HP berat
+if (window.Lenis && window.innerWidth > 1024 && !isLowEnd){
+  lenis = new Lenis({ lerp: 0.09, smoothWheel:true });
+  function rafL(t){ lenis.raf(t); requestAnimationFrame(rafL); } requestAnimationFrame(rafL);
   lenis.on('scroll', ()=>{ updateTarget(); });
 }
 function updateTarget(){
@@ -248,24 +252,28 @@ function updateTarget(){
 window.addEventListener('scroll', updateTarget, {passive:true});
 video.addEventListener('loadedmetadata', ()=>{ duration = video.duration; });
 video.addEventListener('canplay', ()=>{ if(duration===0) duration = video.duration; });
-function setPhase(p){
-  phases.forEach((el,i)=> el.classList.toggle('active', i===p));
-  const fill = document.getElementById('stepFill');
-  if(fill){ /* keep */ }
-}
-function loop(){
-  currentProgress += (targetProgress - currentProgress) * 0.08;
-  if(Math.abs(targetProgress-currentProgress) < 0.0005) currentProgress = targetProgress;
+function setPhase(p){ phases.forEach((el,i)=> el.classList.toggle('active', i===p)); }
+let lastSeek = 0;
+function loop(now){
+  // Lerp lebih besar = lebih responsif tapi tetap halus, dan tidak perlu ngejar terus
+  currentProgress += (targetProgress - currentProgress) * 0.12;
+  if(Math.abs(targetProgress-currentProgress) < 0.001) currentProgress = targetProgress;
   scrubBar.style.width = (currentProgress*100) + '%';
   if(duration>0){
     const t = currentProgress * duration;
-    if(Math.abs(video.currentTime - t) > 0.05){ try{ video.currentTime = t; }catch(e){} }
+    // THROTTLE: cuma seek kalau selisih > 0.12 detik DAN sudah 80ms sejak seek terakhir
+    // Ini yang bikin HP nggak ngos-ngosan decode terus-menerus
+    if(Math.abs(video.currentTime - t) > 0.12 && now - lastSeek > 80){
+      try{
+        if(video.fastSeek) video.fastSeek(t);
+        else video.currentTime = t;
+        lastSeek = now;
+      }catch(e){}
+    }
   }
-  // phases
   if(currentProgress < 0.33) setPhase(0);
   else if(currentProgress < 0.66) setPhase(1);
   else setPhase(2);
-  // step fill
   const steps = document.getElementById('steps');
   if(steps){
     const r = steps.getBoundingClientRect();
